@@ -33,6 +33,12 @@ class MemorySlots(loader.Module):
             "@friendsforeveruwu",
             "Fourth slot",
             validator=loader.validators.String()
+        ),
+        loader.ConfigValue(
+            "Slot 5",
+            ":D",
+            "Fifth slot",
+            validator=loader.validators.String()
         )
       )
 
@@ -55,3 +61,8 @@ class MemorySlots(loader.Module):
     async def m4(self, message):
         """Slot 4"""
         await message.edit(self.config["Slot 4"])
+
+    @loader.command()
+    async def m5(self, message):
+        """Slot 5"""
+        await message.edit(self.config["Slot 5"])
