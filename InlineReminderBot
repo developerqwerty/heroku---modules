@@ -21,6 +21,21 @@ class ReminderBot(loader.Module):
         "error": "Error occured, please contact the developer! (@friendsforeveruwu)"
     }
 
+    strings_ru = {
+        "name": "ReminderBot", 
+        "nosave": " Ничего не сохранено!",
+        "nonesave": "Нечего сохранять", 
+        "noint": "Неправильная дата!",
+        "notext": "Текст для сохранения некорректный!",
+        "save_success": "Успешно сохранено!",
+        "on": "Напоминалка включена", 
+        "nostat" : "Напоминалка выключена", 
+        "stop_success": "Напоминалка остановлена",
+        "toolow": "Слишком маленькое время",
+        "null": "Пустое сообщение!",
+        "error" : "Ошибка! Напиши деву плиз(@friendsforeveruwu)"
+   
+
     timeunits = {
         "mins": 60,
         "min": 60,
