@@ -14,6 +14,7 @@ class ReminderBot(loader.Module):
         "notext": "Text for reminder is invalid!",
         "save_success": "Saved successfully!",
         "on": "Turned on reminder!",
+        "alron": "Reminder is already on!",
         "nostat": "Reminder is off!",
         "stop_success": "Stopped reminder!",
         "toolow": "Time is too low!",
@@ -25,15 +26,16 @@ class ReminderBot(loader.Module):
         "name": "ReminderBot", 
         "nosave": " Ничего не сохранено!",
         "nonesave": "Нечего сохранять", 
-        "noint": "Неправильная дата!",
+        "noint": "Неправильное время!",
         "notext": "Текст для сохранения некорректный!",
         "save_success": "Успешно сохранено!",
         "on": "Напоминалка включена", 
+        "alron": "Напоминалка уже работает",
         "nostat" : "Напоминалка выключена", 
         "stop_success": "Напоминалка остановлена",
         "toolow": "Слишком маленькое время",
         "null": "Пустое сообщение!",
-        "error" : "Ошибка! Напиши деву плиз(@friendsforeveruwu)"
+        "error" : "Ошибка! Напиши деву плиз(@friendsforeveruwu)" }
    
 
     timeunits = {
@@ -120,9 +122,12 @@ class ReminderBot(loader.Module):
             await utils.answer(message, self.strings["error"])
 
     @loader.command()
-    async def start(self, message):
+    async def remstart(self, message):
         """Включить напоминания"""
         try:
+            if self.running:
+                await utils.answer(message, self.strings["alron"]
+                return
             reminder = self.db.get(self.strings["name"], "reminder")
             time = self.db.get(self.strings["name"], "time")
             if not reminder:
@@ -155,7 +160,7 @@ class ReminderBot(loader.Module):
             self.running = False
 
     @loader.command()
-    async def stop(self, message):
+    async def remstop(self, message):
         """Выключить напоминания"""
         try:
             if not self.running:
@@ -165,3 +170,5 @@ class ReminderBot(loader.Module):
                 self.running = False
         except Exception:
             await utils.answer(message, self.strings["error"])
+    async def on_unload(self):
+        self.running = None
